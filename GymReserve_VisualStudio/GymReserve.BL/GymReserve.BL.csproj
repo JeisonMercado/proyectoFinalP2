@@ -1,0 +1,35 @@
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+ <Import Project="$(MSBuildToolsPath)\Microsoft.Common.props" Condition="Exists('$(MSBuildToolsPath)\Microsoft.Common.props')" />
+ <PropertyGroup>
+  <Configuration Condition="'$(Configuration)'==''">Debug</Configuration>
+  <Platform Condition="'$(Platform)'==''">AnyCPU</Platform>
+  <ProjectGuid>{831DB79A-22D7-4522-A8D2-ABA423AC9142}</ProjectGuid>
+  <OutputType>Library</OutputType>
+  <RootNamespace>GymReserve.BL</RootNamespace>
+  <AssemblyName>GymReserve.BL</AssemblyName>
+  <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+  <OutputPath>bin\$(Configuration)\</OutputPath>
+  <DebugSymbols Condition="'$(Configuration)'=='Debug'">true</DebugSymbols>
+  <Optimize Condition="'$(Configuration)'=='Release'">true</Optimize>
+  <CodePage>65001</CodePage>
+ </PropertyGroup>
+ <ItemGroup>
+ <Reference Include="System" />
+ <Reference Include="System.Core" />
+ <Reference Include="System.Data" />
+ <Reference Include="System.Xml" />
+ <Reference Include="System.Configuration" />
+ <ProjectReference Include="..\GymReserve.Entities\GymReserve.Entities.csproj"><Project>{831DB79A-22D7-4522-A8D2-ABA423AC9140}</Project><Name>GymReserve.Entities</Name></ProjectReference>
+ <ProjectReference Include="..\GymReserve.DAL\GymReserve.DAL.csproj"><Project>{831DB79A-22D7-4522-A8D2-ABA423AC9141}</Project><Name>GymReserve.DAL</Name></ProjectReference>
+ 
+ 
+ <Compile Include="UsuarioBL.cs" />
+ <Compile Include="ServicioBL.cs" />
+ <Compile Include="ReservaBL.cs" />
+ <Compile Include="ReporteBL.cs" />
+ <Compile Include="CorreoBL.cs" />
+ <Compile Include="SeguridadBL.cs" />
+ 
+ </ItemGroup>
+ <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
